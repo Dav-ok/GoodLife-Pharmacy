@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GoodLife Pharmacy & Provisions</title>
+<style>
+  body{font-family:Arial; margin:0; background:#f5f5f5}
+  header{background:#0a7a42; color:white; padding:15px; display:flex; justify-content:space-between}
+  #search{width:90%; margin:10px auto; display:block; padding:12px; border-radius:8px; border:1px solid #ddd}
+  .cats{display:flex; gap:8px; padding:0 10px; overflow-x:auto}
+  .cats button{padding:8px 14px; border-radius:20px; border:none; background:white}
+  .cats button.active{background:#0a7a42; color:white}
+  #grid{display:grid; grid-template-columns:1fr 1fr; gap:10px; padding:10px}
+  .card{background:white; padding:10px; border-radius:10px; text-align:center}
+  .card img{width:100%; height:120px; object-fit:cover; border-radius:8px}
+  .card button{background:#0a7a42; color:white; border:none; padding:8px; border-radius:6px; margin-top:5px}
+  #cartBox{background:white; margin:10px; padding:15px; border-radius:10px; display:none}
+  #cartBox button{background:#25D366; color:white; border:none; padding:12px; width:100%; border-radius:8px; font-size:16px; margin-top:10px}
+</style>
+</head>
+<body>
+
+<header>
+  <b>💊 GoodLife Pharmacy</b>
+  <span onclick="showCart()" style="cursor:pointer">🛒 Cart (<span id="cartCount">0</span>)</span>
+</header>
+
+<input id="search" placeholder="Search Paracetamol, Milk, Diaper...">
+
+<div class="cats">
+  <button class="active">All</button>
+  <button>Drugs</button>
+  <button>Provisions</button>
+  <button>Baby Care</button>
+  <button>Toiletries</button>
+</div>
+
+<div id="grid"></div>
+
+<div id="cartBox">
+  <h3>Your Order</h3>
+  <div id="cartItems"></div>
+  <b>Total: ₦<span id="total">0</span></b>
+  <button onclick="orderWhatsApp()">Order on WhatsApp</button>
+  <button onclick="clearCart()" style="background:#999; margin-top:5px">Clear Cart</button>
+</div>
+
+<script>
+let products = [
+  {name:"Paracetamol 500mg", price:1500, cat:"Drugs", img:"https://placehold.co/300x200?text=Paracetamol"},
+  {name:"Vitamin C", price:2500, cat:"Drugs", img:"https://placehold.co/300x200?text=Vitamin+C"},
+  {name:"Peak Milk 900g", price:8500, cat:"Provisions", img:"https://placehold.co/300x200?text=Peak+Milk"},
+  {name:"Pampers Baby Diaper", price:12000, cat:"Baby Care", img:"https://placehold.co/300x200?text=Pampers"},
+  {name:"Dettol Soap", price:3000, cat:"Toiletries", img:"https://placehold.co/300x200?text=Dettol"},
+  {name:"Blood Tonic", price:4000, cat:"Drugs", img:"https://placehold.co/300x200?text=Blood+Tonic"}
+];
+let cart = [];
+let activeCat = "All";
+let searchText = "";
+
+function showProducts(){
+  let grid = document.getElementById("grid");
+  grid.innerHTML = "";
+  products.forEach((p, i) => {
+    if(activeCat !== "All" && p.cat !== activeCat) return;
+    if(!p.name.toLowerCase().includes(searchText)) return;
+    grid.innerHTML += '<div class="card"><img src="'+p.img+'"><br><b>'+p.name+'</b><br>₦'+p.price+'<br><button onclick="addToCart('+i+')">Add to Cart</button></div>';
+  });
+}
+function addToCart(i){
+  cart.push(products[i]);
+  document.getElementById("cartCount").innerText = cart.length;
+  alert(products[i].name + " added!");
+}
+function showCart(){
+  let box = document.getElementById("cartBox");
+  box.style.display = "block";
+  let items = document.getElementById("cartItems");
+  let total = 0;
+  items.innerHTML = "";
+  cart.forEach(c => { items.innerHTML += c.name + " - ₦" + c.price + "<br>"; total += c.price; });
+  if(cart.length==0) items.innerHTML = "Cart is empty";
+  document.getElementById("total").innerText = total;
+  window.scrollTo(0, document.body.scrollHeight);
+}
+function clearCart(){ cart=[]; document.getElementById("cartCount").innerText=0; showCart(); }
+function orderWhatsApp(){
+  if(cart.length==0){ alert("Cart empty"); return; }
+  let msg = "Hello GoodLife Pharmacy, I want to order:%0A";
+  let total=0;
+  cart.forEach(c=>{ msg += "- "+c.name+" ₦"+c.price+"%0A"; total+=c.price; });
+  msg += "Total: ₦"+total;
+  window.open("https://wa.me/2347088235125?text="+msg);
+}
+document.getElementById("search").addEventListener("input", e => { searchText = e.target.value.toLowerCase(); showProducts(); });
+document.querySelectorAll(".cats button").forEach(btn => {
+  btn.addEventListener("click", () => {
+    document.querySelectorAll(".cats button").forEach(b => b.classList.remove("active"));
+    btn.classList.add("active");
+    activeCat = btn.innerText.trim();
+    showProducts();
+  });
+});
+showProducts();
+</script>
+</body>
+</html>

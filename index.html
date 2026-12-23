@@ -59,7 +59,7 @@ input,select{width:100%;padding:10px;margin:6px 0;border:1px solid #ccc;border-r
 <script>
 const products=[
 {id:1,name:"Paracetamol 500mg",price:1500,cat:"Drugs",img:"https://images.unsplash.com/photo-1584308666744-24d5c474f2ae?w=400"},
-{id:2,name:"Vitamin C 1000mg",price:2500,cat:"Drugs",img:"https://images.unsplash.com/photo-1471864190281-a93a3070b7de?w=400"},
+{id:2,name:"Vitamin C 1000mg",price:2500,cat:"Drugs",img:"https://images.unsplash.com/photo-1607619056574-7b8d3ee536b2?w=400"},
 {id:3,name:"Peak Milk 400g",price:4500,cat:"Provisions",img:"https://images.unsplash.com/photo-1550583724-b2692b85b150?w=400"},
 {id:4,name:"Pampers Baby Diapers",price:8500,cat:"Baby Care",img:"https://images.unsplash.com/photo-1584839404042-8bc21d240e91?w=400"},
 {id:5,name:"Dettol Soap",price:1800,cat:"Toiletries",img:"https://images.unsplash.com/photo-1600857544200-b2f666a9a2ec?w=400"},
@@ -70,6 +70,7 @@ let cart={};
 
 function setCat(c,btn){
  cat=c;
+ document.getElementById('search').value='';
  document.querySelectorAll('.cats button').forEach(b=>b.classList.remove('active'));
  btn.classList.add('active');
  render();

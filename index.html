@@ -49,6 +49,21 @@ input,select{width:100%;padding:10px;margin:6px 0;border:1px solid #ccc;border-r
 <h3 id="total">Total: ₦0</h3>
 <input id="custName" placeholder="Your Name">
 <input id="custAddress" placeholder="Your Address in Abuja">
+<select id="area">
+<option value="">Select Area in Abuja</option>
+<option>Wuse 2</option>
+<option>Garki</option>
+<option>Maitama</option>
+<option>Wuse</option>
+<option>Central Area</option>
+<option>Kubwa</option>
+<option>Lugbe</option>
+<option>Gwarinpa</option>
+<option>Jabi</option>
+<option>Utako</option>
+<option>Asokoro</option>
+<option>Other Abuja</option>
+</select>
 <select id="delivery">
 <option value="Delivery">Delivery</option>
 <option value="Pickup">Pickup</option>
@@ -106,6 +121,7 @@ function checkout(){
  let name=document.getElementById('custName').value||"Customer";
  let addr=document.getElementById('custAddress').value||"No address";
  let del=document.getElementById('delivery').value;
+ let area=document.getElementById('area').value||"No area"
  let msg=`Hello GoodLife Pharmacy, I want to order:%0A`;
  let total=0;
  for(let id in cart){
@@ -113,7 +129,7 @@ function checkout(){
   let sub=p.price*cart[id]; total+=sub;
   msg+=`• ${p.name} x ${cart[id]} = ₦${sub.toLocaleString()}%0A`;
  }
- msg+=`Total: ₦${total.toLocaleString()}%0AName: ${name}%0AAddress: ${addr}%0AOption: ${del}`;
+ msg+=`Total: ₦${total.toLocaleString()}%0AName: ${name}%0AArea: ${area}%0AAddress: ${addr}%0AOption: ${del}`;
  // REPLACE with your WhatsApp number below - e.g. 2348031234567
  let phone="2347088235125";
  window.open(`https://wa.me/${phone}?text=${msg}`,"_blank");

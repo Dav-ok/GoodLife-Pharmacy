@@ -132,7 +132,7 @@ document.getElementById('total').innerText="Subtotal: ₦"+total.toLocaleString(
  document.getElementById('cartCount').innerText=count;
 }
 function checkout(){
-alert('checkout started');
+alert(JSON.stringify(cart));
 let name=(document.getElementById('name')||{}).value||'Customer';
 let area=(document.getElementById('area')||{}).value||'Abuja';
 let addr=(document.getElementById('address')||{}).value||'No address';

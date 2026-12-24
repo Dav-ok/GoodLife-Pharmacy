@@ -123,7 +123,6 @@ function renderCart(){
  for(let id in cart){
   let p=products.find(x=>x.id==id);
   let sub=p.price*cart[id]; total+=sub; count+=cart[id];
-  if(subtotal===0 || !area) fee=0;
   html+=`<div class="cartItem"><span>${p.name}<br>₦${p.price.toLocaleString()} x ${cart[id]} = ₦${sub.toLocaleString()}</span>
   <span class="qty"><button onclick="change(${id},-1)">-</button>${cart[id]}<button onclick="change(${id},1)">+</button> <button onclick="change(${id},-${cart[id]})">❌</button></span></div>`;
  }
@@ -131,6 +130,7 @@ function renderCart(){
 let area=document.getElementById('area').value;
 let fees={'Kubwa':1000,'Gwarinpa':1000,'Wuse':1500,'Wuse 2':1500,'Garki':1500,'Central Area':1500,'Jabi':1500,'Utako':1500,'Maitama':2000,'Asokoro':2000,'Lugbe':2500,'Other Abuja':2500};
 let fee=document.getElementById('delivery').value==='Delivery'?(fees[area]||1000):0;
+ if(total===0 || !area) fee=0;
 document.getElementById('total').innerText="Subtotal: ₦"+total.toLocaleString()+" | Delivery: ₦"+fee.toLocaleString()+" | Total: ₦"+(total+fee).toLocaleString();
  document.getElementById('cartCount').innerText=count;
 }

@@ -160,6 +160,13 @@ msg+='- '+i.name+' x'+qty+' = N'+sub.toLocaleString()+'\n';
 msg+='Delivery Fee: N'+fee.toLocaleString()+'\n';
 msg+='Total: N'+(total+fee).toLocaleString()+'\n';
 msg+='Name: '+name+'\nPhone: '+phone+'\nArea: '+area+'\nAddress: '+addr+'\nOption: '+del;
+cart={};
+document.getElementById('custName').value='';
+document.getElementById('custPhone').value='';
+document.getElementById('custAddress').value='';
+document.getElementById('area').value='';
+document.getElementById('delivery').value='Delivery';
+renderCart();
 window.location.href='https://wa.me/2347088235125?text='+encodeURIComponent(msg);
 }
 render(); renderCart();

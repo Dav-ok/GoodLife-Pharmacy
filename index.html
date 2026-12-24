@@ -140,7 +140,8 @@ if(Object.keys(cart).length===0){alert('Your cart is empty');return;}
 if(name==='Customer'||name.trim()===''){alert('Please fill your name');return;}
 if(del==='Delivery' && (addr==='No address'||addr.trim()==='')){alert('Please fill your address');return;}
 if(del==='Delivery' && (area==='Abuja'||area.trim()==='')){alert('Please select your area');return;}
-let fee=del==='Delivery'?1000:0;
+let fees={'Kubwa':1000,'Gwarinpa':1000,'Wuse':1500,'Garki':1500,'Maitama':2000,'Asokoro':2000,'Lugbe':2500};
+let fee=del==='Delivery'?(fees[area]||1000):0;
 let total=0;
 let msg='Hello GoodLife Pharmacy, I want to order:\n';
 Object.entries(cart).forEach(([id,qty])=>{

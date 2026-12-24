@@ -136,6 +136,9 @@ let name=(document.getElementById('custName')||{}).value||'Customer';
 let area=(document.getElementById('area')||{}).value||'Abuja';
 let addr=(document.getElementById('custAddress')||{}).value||'No address';
 let del=(document.getElementById('delivery')||{}).value||'Delivery';
+if(Object.keys(cart).length===0){alert('Your cart is empty');return;}
+if(name==='Customer'||name.trim()===''){alert('Please fill your name');return;}
+if(del==='Delivery' && (addr==='No address'||addr.trim()==='')){alert('Please fill your address');return;}
 let fee=del==='Delivery'?1000:0;
 let total=0;
 let msg='Hello GoodLife Pharmacy, I want to order:\n';

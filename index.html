@@ -64,7 +64,7 @@ input,select{width:100%;padding:10px;margin:6px 0;border:1px solid #ccc;border-r
 <option>Asokoro</option>
 <option>Other Abuja</option>
 </select>
-<select id="delivery">
+<select id="delivery" onchange="renderCart()">
 <option value="Delivery">Delivery</option>
 <option value="Pickup">Pickup</option>
 </select>
@@ -127,7 +127,8 @@ function renderCart(){
   <span class="qty"><button onclick="change(${id},-1)">-</button>${cart[id]}<button onclick="change(${id},1)">+</button> <button onclick="change(${id},-${cart[id]})">❌</button></span></div>`;
  }
  document.getElementById('cartItems').innerHTML=html||"Cart is empty";
- document.getElementById('total').innerText="Total: ₦"+total.toLocaleString();
+ let fee=document.getElementById('delivery').value==='Delivery'?1000:0;
+document.getElementById('total').innerText="Subtotal: ₦"+total.toLocaleString()+" | Delivery: ₦"+fee.toLocaleString()+" | Total: ₦"+(total+fee).toLocaleString();
  document.getElementById('cartCount').innerText=count;
 }
 function checkout(){
@@ -141,7 +142,8 @@ function checkout(){
  for(let id in cart){
   let p=products.find(x=>x.id==id);
   let sub=p.price*cart[id]; total+=sub;
-  msg+=`• ${p.name} x ${cart[id]} = ₦${sub.toLocaleString()}%0A`;
+  let fee2=document.getElementById('delivery').value==='Delivery'?1000:0;
+msg+=`Delivery Fee: ₦${fee2.toLocaleString()}%0ATotal: ₦${(total+fee2).toLocaleString()}%0AName: ${name}%0AArea: ${area}%0AAddress: ${addr}%0AOption: ${del}`;
  }
  msg+=`Total: ₦${total.toLocaleString()}%0AName: ${name}%0AArea: ${area}%0AAddress: ${addr}%0AOption: ${del}`;
  // REPLACE with your WhatsApp number below - e.g. 2348031234567

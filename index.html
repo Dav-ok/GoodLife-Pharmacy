@@ -132,23 +132,23 @@ document.getElementById('total').innerText="Subtotal: ₦"+total.toLocaleString(
  document.getElementById('cartCount').innerText=count;
 }
 function checkout(){
- if(Object.keys(cart).length===0){alert("Cart is empty");return;}
- let name=document.getElementById('custName').value||"Customer";
- let addr=document.getElementById('custAddress').value||"No address";
- let del=document.getElementById('delivery').value;
- let area=document.getElementById('area').value||"No area"
- let msg=`Hello GoodLife Pharmacy, I want to order:%0A`;
- let total=0;
- for(let id in cart){
-  let p=products.find(x=>x.id==id);
-  let sub=p.price*cart[id]; total+=sub;
-  let fee2=document.getElementById('delivery').value==='Delivery'?1000:0;
-msg+=`Delivery Fee: ₦${fee2.toLocaleString()}%0ATotal: ₦${(total+fee2).toLocaleString()}%0AName: ${name}%0AArea: ${area}%0AAddress: ${addr}%0AOption: ${del}`;
- }
- msg+=`Total: ₦${total.toLocaleString()}%0AName: ${name}%0AArea: ${area}%0AAddress: ${addr}%0AOption: ${del}`;
- // REPLACE with your WhatsApp number below - e.g. 2348031234567
- let phone="2347088235125";
- window.open(`https://wa.me/${phone}?text=${msg}`,"_blank");
+let name=document.getElementById('name').value||'Customer';
+let area=document.getElementById('area').value;
+let addr=document.getElementById('address').value||'No address';
+let del=document.getElementById('delivery').value;
+let fee=del==='Delivery'?1000:0;
+let total=0;
+let msg=`Hello GoodLife Pharmacy, I want to order:%0A`;
+cart.forEach(i=>{
+let sub=i.price*i.qty;
+total+=sub;
+msg+=`- ${i.name} x${i.qty} = ₦${sub.toLocaleString()}%0A`;
+});
+msg+=`Subtotal: ₦${total.toLocaleString()}%0A`;
+msg+=`Delivery Fee: ₦${fee.toLocaleString()}%0A`;
+msg+=`Total: ₦${(total+fee).toLocaleString()}%0A`;
+msg+=`Name: ${name}%0AArea: ${area}%0AAddress: ${addr}%0AOption: ${del}`;
+window.open(`https://wa.me/2347088235125?text=${msg}`);
 }
 render(); renderCart();
 </script>

@@ -132,7 +132,6 @@ document.getElementById('total').innerText="Subtotal: ₦"+total.toLocaleString(
  document.getElementById('cartCount').innerText=count;
 }
 function checkout(){
-alert(JSON.stringify(cart));
 let name=(document.getElementById('name')||{}).value||'Customer';
 let area=(document.getElementById('area')||{}).value||'Abuja';
 let addr=(document.getElementById('address')||{}).value||'No address';
@@ -140,14 +139,16 @@ let del=(document.getElementById('delivery')||{}).value||'Delivery';
 let fee=del==='Delivery'?1000:0;
 let total=0;
 let msg='Hello GoodLife Pharmacy, I want to order:\n';
-cart.forEach(i=>{
-let sub=i.price*i.qty;
+Object.entries(cart).forEach(([id,qty])=>{
+let i=products.find(p=>p.id==id);
+if(!i)return;
+let sub=i.price*qty;
 total+=sub;
-msg+='- '+i.name+' x'+i.qty+' = N'+sub.toLocaleString()+'\n';
+msg+='- '+i.name+' x'+qty+' = N'+sub.toLocaleString()+'\n';
 });
+msg+='Delivery Fee: N'+fee.toLocaleString()+'\n';
 msg+='Total: N'+(total+fee).toLocaleString()+'\n';
 msg+='Name: '+name+'\nArea: '+area+'\nAddress: '+addr+'\nOption: '+del;
-alert(msg);
 window.location.href='https://wa.me/2347088235125?text='+encodeURIComponent(msg);
 }
 render(); renderCart();

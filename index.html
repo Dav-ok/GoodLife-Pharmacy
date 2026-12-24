@@ -158,6 +158,7 @@ let sub=i.price*qty;
 total+=sub;
 msg+='- '+i.name+' x'+qty+' = N'+sub.toLocaleString()+'\n';
 });
+if(del==='Delivery' && total<3000){alert('Minimum order for delivery is N3,000. Please add more items or choose Pickup.');return;}
 msg+='Delivery Fee: N'+fee.toLocaleString()+'\n';
 msg+='Total: N'+(total+fee).toLocaleString()+'\n';
 msg+='Name: '+name+'\nPhone: '+phone+'\nArea: '+area+'\nAddress: '+addr+'\nOption: '+del;

@@ -49,7 +49,7 @@ input,select{width:100%;padding:10px;margin:6px 0;border:1px solid #ccc;border-r
 <h3 id="total">Total: ₦0</h3>
 <input id="custName" placeholder="Your Name">
 <input id="custAddress" placeholder="Your Address in Abuja">
-<select id="area">
+<select id="area" onchange="renderCart()">
 <option value="">Select Area in Abuja</option>
 <option>Wuse 2</option>
 <option>Garki</option>
@@ -127,7 +127,9 @@ function renderCart(){
   <span class="qty"><button onclick="change(${id},-1)">-</button>${cart[id]}<button onclick="change(${id},1)">+</button> <button onclick="change(${id},-${cart[id]})">❌</button></span></div>`;
  }
  document.getElementById('cartItems').innerHTML=html||"Cart is empty";
- let fee=document.getElementById('delivery').value==='Delivery'?1000:0;
+let area=document.getElementById('area').value;
+let fees={'Kubwa':1000,'Gwarinpa':1000,'Wuse':1500,'Garki':1500,'Maitama':2000,'Asokoro':2000,'Lugbe':2500};
+let fee=document.getElementById('delivery').value==='Delivery'?(fees[area]||1000):0;
 document.getElementById('total').innerText="Subtotal: ₦"+total.toLocaleString()+" | Delivery: ₦"+fee.toLocaleString()+" | Total: ₦"+(total+fee).toLocaleString();
  document.getElementById('cartCount').innerText=count;
 }

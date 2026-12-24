@@ -138,17 +138,17 @@ let addr=document.getElementById('address').value||'No address';
 let del=document.getElementById('delivery').value;
 let fee=del==='Delivery'?1000:0;
 let total=0;
-let msg=`Hello GoodLife Pharmacy, I want to order:%0A`;
+let msg='Hello GoodLife Pharmacy, I want to order:\n';
 cart.forEach(i=>{
 let sub=i.price*i.qty;
 total+=sub;
-msg+=`- ${i.name} x${i.qty} = ₦${sub.toLocaleString()}%0A`;
+msg+='- '+i.name+' x'+i.qty+' = N'+sub.toLocaleString()+'\n';
 });
-msg+=`Subtotal: ₦${total.toLocaleString()}%0A`;
-msg+=`Delivery Fee: ₦${fee.toLocaleString()}%0A`;
-msg+=`Total: ₦${(total+fee).toLocaleString()}%0A`;
-msg+=`Name: ${name}%0AArea: ${area}%0AAddress: ${addr}%0AOption: ${del}`;
-window.open(`https://wa.me/2347088235125?text=${msg}`);
+msg+='Subtotal: N'+total.toLocaleString()+'\n';
+msg+='Delivery Fee: N'+fee.toLocaleString()+'\n';
+msg+='Total: N'+(total+fee).toLocaleString()+'\n';
+msg+='Name: '+name+'\nArea: '+area+'\nAddress: '+addr+'\nOption: '+del;
+window.open('https://wa.me/2347088235125?text='+encodeURIComponent(msg));
 }
 render(); renderCart();
 </script>

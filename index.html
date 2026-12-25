@@ -124,7 +124,7 @@ function render(){
  <button onclick="add(${p.id})">Add to Cart</button>
  </div>`).join('') || "<p style='text-align:center'>No product found</p>";
 }
-function add(id){ cart[id]=(cart[id]||0)+1; renderCart(); }
+function add(id){ q='';document.getElementById('search').value='';render();cart[id]=(cart[id]||0)+1; renderCart(); }
 function change(id,d){ cart[id]+=d; if(cart[id]<=0) delete cart[id]; renderCart(); }
 function renderCart(){
  let html=""; let total=0; let count=0;

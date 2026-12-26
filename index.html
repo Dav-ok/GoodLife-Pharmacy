@@ -137,7 +137,7 @@ function setCat(c,btn){
 }
 function render(){
  let q=document.getElementById('search').value.toLowerCase();
- let list=products.filter(p=>(cat==='All'||p.cat===cat)&&p.name.toLowerCase().includes(q));
+ let list=products.filter(p=>(cat==='All'||p.cat.replace(/[^a-z]/gi,'').toLowerCase()===cat.replace(/[^a-z]/gi,'').toLowerCase())&&p.name.toLowerCase().includes(q));
  document.getElementById('grid').innerHTML=list.map(p=>`
  <div class="card">
  <img src="${p.img}">
